@@ -35,6 +35,11 @@ body {
 .card:hover {
   border-color: #9b2948;
   background-color: #9b2948;
+  color: #ff7251;
+}
+
+.card:hover p {
+  color: #ff7251;
 }
 
 .scoreBoard {
