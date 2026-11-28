@@ -4,7 +4,12 @@ import getAllPokemonImages from '../utils/utils.js';
 import { shuffle } from '../utils/utils.js';
 
 function Card({ imgSrc, onClick, name }) {
-  return <img className="card" src={imgSrc} onClick={onClick} />;
+  return (
+    <div className="card" onClick={onClick}>
+      <img src={imgSrc} />
+      <p>{name}</p>
+    </div>
+  );
 }
 
 function ScoreBoard({ currentScore, bestScore }) {

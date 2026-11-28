@@ -12,11 +12,23 @@ body {
 }
 
 .card {
-  width: 300px;
   border: 5px solid #ff7251;
   border-radius: 10px;
   margin: 2rem;
   cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card img {
+  width: 300px;
+}
+
+.card p {
+  font-size: 2rem;
+  color: #9b2948;
 }
 
 .card:hover {
