@@ -7,23 +7,48 @@ function Card({ imgSrc, onClick }) {
   return <img className="card" src={imgSrc} onClick={onClick} />;
 }
 
+function ScoreBoard({ currentScore, bestScore }) {
+  return (
+    <div className="scoreBoard">
+      <a>Current score: {currentScore}</a>
+      <a>Best score: {bestScore}</a>
+    </div>
+  );
+}
 export default function Board() {
   const [urls, setUrls] = useState([]);
+  const [selectedPokemons, setSelectedPokemons] = useState([]);
+  const [bestScore, setBestScore] = useState(0);
+  const currentScore = selectedPokemons.length;
 
   useEffect(() => {
     getAllPokemonImages(pokemons).then((data) => setUrls(data));
   }, []);
 
-  const handleClick = () => {
+  const handleClick = (e) => {
+    if (selectedPokemons.includes(e.target.src)) {
+      if (selectedPokemons.length > bestScore) {
+        setBestScore(currentScore);
+      }
+      setSelectedPokemons([]);
+    } else {
+      const newSelectedPokemons = [...selectedPokemons];
+      newSelectedPokemons.push(e.target.src);
+      setSelectedPokemons(newSelectedPokemons);
+    }
+
     const shuffledArray = shuffle(urls);
     setUrls(shuffledArray);
   };
 
   return (
-    <div className="board">
-      {urls.map((url, index) => (
-        <Card key={index} imgSrc={url} onClick={handleClick} />
-      ))}
-    </div>
+    <>
+      <div className="board">
+        {urls.map((url, index) => (
+          <Card key={index} imgSrc={url} onClick={handleClick} />
+        ))}
+      </div>
+      <ScoreBoard currentScore={currentScore} bestScore={bestScore} />
+    </>
   );
 }

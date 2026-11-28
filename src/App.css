@@ -22,3 +22,14 @@ body {
 .card:hover {
   border-color: #9b2948;
 }
+
+.scoreBoard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+a {
+  font-size: 2rem;
+}
