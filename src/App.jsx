@@ -15,7 +15,7 @@ function App() {
   if (isWin) {
     return <Win handleReset={handleReset} />;
   }
-  return <Board key={gameKey} isWin={isWin} setIsWin={setIsWin} />;
+  return <Board setIsWin={setIsWin} />;
 }
 
 export default App;

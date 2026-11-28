@@ -31,7 +31,7 @@ export default function Board({ setIsWin }) {
     } else {
       const newSelectedPokemons = [...selectedPokemons];
       newSelectedPokemons.push(id);
-      if (newSelectedPokemons.length === 5) setIsWin(true);
+      if (newSelectedPokemons.length === cards.length) setIsWin(true);
       setSelectedPokemons(newSelectedPokemons);
       if (newSelectedPokemons.length > bestScore) {
         setBestScore(newSelectedPokemons.length);

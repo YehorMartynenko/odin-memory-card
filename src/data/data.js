@@ -1,7 +1,7 @@
 const pokemons = [
   'pikachu',
   'bulbasaur',
-  'charman12der',
+  'charmander',
   'squirtle',
   'eevee',
   'jigglypuff',
