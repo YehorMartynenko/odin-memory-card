@@ -23,37 +23,42 @@ function ScoreBoard({ currentScore, bestScore }) {
   );
 }
 export default function Board({ setIsWin }) {
-  const [urls, setUrls] = useState([]);
+  const [cards, setCards] = useState([]);
   const [selectedPokemons, setSelectedPokemons] = useState([]);
   const [bestScore, setBestScore] = useState(0);
   const currentScore = selectedPokemons.length;
 
   useEffect(() => {
-    getAllPokemonImages(pokemons).then((data) => setUrls(shuffle(data)));
+    getAllPokemonImages(pokemons).then((data) => setCards(shuffle(data)));
   }, []);
 
   const handleClick = (id) => {
     if (selectedPokemons.includes(id)) {
-      if (currentScore > bestScore) {
-        setBestScore(currentScore);
-      }
       setSelectedPokemons([]);
     } else {
       const newSelectedPokemons = [...selectedPokemons];
       newSelectedPokemons.push(id);
-      if (newSelectedPokemons.length === 2) setIsWin(true);
+      if (newSelectedPokemons.length === 5) setIsWin(true);
       setSelectedPokemons(newSelectedPokemons);
+      if (newSelectedPokemons.length > bestScore) {
+        setBestScore(newSelectedPokemons.length);
+      }
     }
 
-    const shuffledArray = shuffle(urls);
-    setUrls(shuffledArray);
+    const shuffledArray = shuffle(cards);
+    setCards(shuffledArray);
   };
 
   return (
     <>
       <div className="board">
-        {urls.map((url) => (
-          <Card key={url.id} imgSrc={url.url} name={url.name} onClick={() => handleClick(url.id)} />
+        {cards.map((pokemon) => (
+          <Card
+            key={pokemon.id}
+            imgSrc={pokemon.url}
+            name={pokemon.name}
+            onClick={() => handleClick(pokemon.id)}
+          />
         ))}
       </div>
       <ScoreBoard currentScore={currentScore} bestScore={bestScore} />
