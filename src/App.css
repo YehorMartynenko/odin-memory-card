@@ -15,13 +15,16 @@ body {
   border: 5px solid #ff7251;
   border-radius: 10px;
   margin: 2rem;
-  cursor: pointer;
 
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
+.card button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
 .card img {
   width: 300px;
 }
