@@ -17,8 +17,8 @@ function Card({ imgSrc, onClick, name }) {
 function ScoreBoard({ currentScore, bestScore }) {
   return (
     <div className="scoreBoard">
-      <a>Current score: {currentScore}</a>
-      <a>Best score: {bestScore}</a>
+      <p>Current score: {currentScore}</p>
+      <p>Best score: {bestScore}</p>
     </div>
   );
 }
