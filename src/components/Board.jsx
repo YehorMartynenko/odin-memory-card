@@ -34,6 +34,7 @@ export default function Board({ setIsWin }) {
 
   return (
     <>
+      <ScoreBoard currentScore={currentScore} bestScore={bestScore} />
       <div className="board">
         {cards.map((pokemon) => (
           <Card
@@ -44,7 +45,6 @@ export default function Board({ setIsWin }) {
           />
         ))}
       </div>
-      <ScoreBoard currentScore={currentScore} bestScore={bestScore} />
     </>
   );
 }
