@@ -35,15 +35,15 @@ export default function Board({ setIsWin }) {
   }
 
   console.log(urls);
-  const handleClick = (e) => {
-    if (selectedPokemons.includes(e.target.src)) {
+  const handleClick = (id) => {
+    if (selectedPokemons.includes(id)) {
       if (currentScore > bestScore) {
         setBestScore(currentScore);
       }
       setSelectedPokemons([]);
     } else {
       const newSelectedPokemons = [...selectedPokemons];
-      newSelectedPokemons.push(e.target.src);
+      newSelectedPokemons.push(id);
       setSelectedPokemons(newSelectedPokemons);
     }
 
@@ -55,7 +55,7 @@ export default function Board({ setIsWin }) {
     <>
       <div className="board">
         {urls.map((url) => (
-          <Card key={url.id} imgSrc={url.url} name={url.name} onClick={handleClick} />
+          <Card key={url.id} imgSrc={url.url} name={url.name} onClick={() => handleClick(url.id)} />
         ))}
       </div>
       <ScoreBoard currentScore={currentScore} bestScore={bestScore} />
