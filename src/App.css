@@ -45,3 +45,27 @@ body {
 a {
   font-size: 2rem;
 }
+
+.win-window {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.win-window button {
+  padding: 0.5rem 1rem;
+  border: 2px solid #9b2948;
+  border-radius: 10px;
+  background-color: #ff7251;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.win-window button:hover {
+  background-color: #9b2948;
+}

@@ -20,7 +20,7 @@ function ScoreBoard({ currentScore, bestScore }) {
     </div>
   );
 }
-export default function Board() {
+export default function Board({ setIsWin }) {
   const [urls, setUrls] = useState([]);
   const [selectedPokemons, setSelectedPokemons] = useState([]);
   const [bestScore, setBestScore] = useState(0);
@@ -30,10 +30,14 @@ export default function Board() {
     getAllPokemonImages(pokemons).then((data) => setUrls(shuffle(data)));
   }, []);
 
+  if (currentScore > 0 && currentScore === 2) {
+    setIsWin(true);
+  }
+
   console.log(urls);
   const handleClick = (e) => {
     if (selectedPokemons.includes(e.target.src)) {
-      if (selectedPokemons.length > bestScore) {
+      if (currentScore > bestScore) {
         setBestScore(currentScore);
       }
       setSelectedPokemons([]);
