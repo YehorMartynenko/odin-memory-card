@@ -32,11 +32,6 @@ export default function Board({ setIsWin }) {
     getAllPokemonImages(pokemons).then((data) => setUrls(shuffle(data)));
   }, []);
 
-  if (currentScore > 0 && currentScore === 2) {
-    setIsWin(true);
-  }
-
-  console.log(urls);
   const handleClick = (id) => {
     if (selectedPokemons.includes(id)) {
       if (currentScore > bestScore) {
@@ -46,6 +41,7 @@ export default function Board({ setIsWin }) {
     } else {
       const newSelectedPokemons = [...selectedPokemons];
       newSelectedPokemons.push(id);
+      if (newSelectedPokemons.length === 2) setIsWin(true);
       setSelectedPokemons(newSelectedPokemons);
     }
 
