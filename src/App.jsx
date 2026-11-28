@@ -1,6 +1,7 @@
 import Board from './components/Board';
 import './App.css';
 import { useState } from 'react';
+import Win from './components/Win';
 
 function App() {
   const [gameKey, setGameKey] = useState(0);
@@ -12,15 +13,7 @@ function App() {
   };
 
   if (isWin) {
-    return (
-      <div className="win-window">
-        <div>
-          <h1>You won!</h1>
-          <p>You've selected all cards</p>
-        </div>
-        <button onClick={handleReset}>Play again!</button>
-      </div>
-    );
+    return <Win handleReset={handleReset} />;
   }
   return <Board key={gameKey} isWin={isWin} setIsWin={setIsWin} />;
 }

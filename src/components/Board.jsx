@@ -2,24 +2,9 @@ import { useEffect, useState } from 'react';
 import pokemons from '../data/data.js';
 import getAllPokemonImages from '../utils/utils.js';
 import { shuffle } from '../utils/utils.js';
+import Card from './Card.jsx';
+import ScoreBoard from './ScoreBoard.jsx';
 
-function Card({ imgSrc, onClick, name }) {
-  return (
-    <button className="card" onClick={onClick}>
-      <img src={imgSrc} alt={name} />
-      <p>{name}</p>
-    </button>
-  );
-}
-
-function ScoreBoard({ currentScore, bestScore }) {
-  return (
-    <div className="scoreBoard">
-      <p>Current score: {currentScore}</p>
-      <p>Best score: {bestScore}</p>
-    </div>
-  );
-}
 export default function Board({ setIsWin }) {
   const [cards, setCards] = useState([]);
   const [selectedPokemons, setSelectedPokemons] = useState([]);
