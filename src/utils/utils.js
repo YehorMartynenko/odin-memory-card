@@ -19,4 +19,20 @@ async function getAllPokemonImages(pokemons) {
   return imageUrls;
 }
 
+export function shuffle(array) {
+  const copyArray = [...array];
+  let currentIndex = copyArray.length;
+
+  while (currentIndex > 0) {
+    let randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+
+    [copyArray[currentIndex], copyArray[randomIndex]] = [
+      copyArray[randomIndex],
+      copyArray[currentIndex],
+    ];
+  }
+  return copyArray;
+}
+
 export default getAllPokemonImages;

@@ -16,4 +16,9 @@ body {
   border: 5px solid #ff7251;
   border-radius: 10px;
   margin: 2rem;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: #9b2948;
 }
