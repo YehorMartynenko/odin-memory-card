@@ -7,7 +7,7 @@ function Card({ imgSrc, onClick, name }) {
   return (
     <div className="card">
       <button onClick={onClick}>
-        <img src={imgSrc} />
+        <img src={imgSrc} alt={name} />
         <p>{name}</p>
       </button>
     </div>
