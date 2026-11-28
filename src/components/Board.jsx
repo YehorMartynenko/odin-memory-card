@@ -3,7 +3,7 @@ import pokemons from '../data/data.js';
 import getAllPokemonImages from '../utils/utils.js';
 import { shuffle } from '../utils/utils.js';
 
-function Card({ imgSrc, onClick }) {
+function Card({ imgSrc, onClick, name }) {
   return <img className="card" src={imgSrc} onClick={onClick} />;
 }
 
@@ -22,9 +22,10 @@ export default function Board() {
   const currentScore = selectedPokemons.length;
 
   useEffect(() => {
-    getAllPokemonImages(pokemons).then((data) => setUrls(data));
+    getAllPokemonImages(pokemons).then((data) => setUrls(shuffle(data)));
   }, []);
 
+  console.log(urls);
   const handleClick = (e) => {
     if (selectedPokemons.includes(e.target.src)) {
       if (selectedPokemons.length > bestScore) {
@@ -44,8 +45,8 @@ export default function Board() {
   return (
     <>
       <div className="board">
-        {urls.map((url, index) => (
-          <Card key={index} imgSrc={url} onClick={handleClick} />
+        {urls.map((url) => (
+          <Card key={url.id} imgSrc={url.url} name={url.name} onClick={handleClick} />
         ))}
       </div>
       <ScoreBoard currentScore={currentScore} bestScore={bestScore} />

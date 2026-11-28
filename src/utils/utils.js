@@ -4,7 +4,13 @@ async function getPokemonImage(pokemonName) {
     if (!response.ok) throw new Error('Fail to find the pokemon');
 
     const data = await response.json();
-    return data.sprites.other['official-artwork'].front_default;
+
+    const pokemonImage = {
+      id: data.id,
+      name: data.name,
+      url: data.sprites.other['official-artwork'].front_default,
+    };
+    return pokemonImage;
   } catch (error) {
     console.error(error);
     return null;
