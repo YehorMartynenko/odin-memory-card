@@ -26,15 +26,3 @@
 body {
   margin: 0;
 }
-
-.card {
-  display: inline-flex;
-  gap: 20px;
-  padding: 20px;
-  margin: 10px;
-  border: 1px solid black;
-  border-radius: 10px;
-}
-.avatar {
-  border-radius: 50%;
-}
