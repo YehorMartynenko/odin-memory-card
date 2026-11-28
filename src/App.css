@@ -20,10 +20,8 @@ body {
   flex-direction: column;
   align-items: center;
 }
-.card button {
+.card {
   cursor: pointer;
-  background: none;
-  border: none;
 }
 .card img {
   width: 300px;
@@ -43,11 +41,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
 }
 
 p {
   font-size: 2rem;
+  margin: 1rem;
 }
 
 .win-window {

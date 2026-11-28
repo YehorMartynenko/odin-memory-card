@@ -5,12 +5,10 @@ import { shuffle } from '../utils/utils.js';
 
 function Card({ imgSrc, onClick, name }) {
   return (
-    <div className="card">
-      <button onClick={onClick}>
-        <img src={imgSrc} alt={name} />
-        <p>{name}</p>
-      </button>
-    </div>
+    <button className="card" onClick={onClick}>
+      <img src={imgSrc} alt={name} />
+      <p>{name}</p>
+    </button>
   );
 }
 
