@@ -17,7 +17,7 @@ async function getPokemonImage(pokemonName) {
   }
 }
 
-async function getAllPokemonImages(pokemons) {
+async function getAllPokemonCards(pokemons) {
   const promises = pokemons.map((name) => getPokemonImage(name));
 
   const imageUrls = await Promise.all(promises);
@@ -41,4 +41,4 @@ export function shuffle(array) {
   return copyArray;
 }
 
-export default getAllPokemonImages;
+export default getAllPokemonCards;

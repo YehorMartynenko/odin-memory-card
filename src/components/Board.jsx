@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import pokemons from '../data/data.js';
-import getAllPokemonImages from '../utils/utils.js';
+import getAllPokemonCards from '../utils/utils.js';
 import { shuffle } from '../utils/utils.js';
 import Card from './Card.jsx';
 import ScoreBoard from './ScoreBoard.jsx';
@@ -12,7 +12,17 @@ export default function Board({ setIsWin }) {
   const currentScore = selectedPokemons.length;
 
   useEffect(() => {
-    getAllPokemonImages(pokemons).then((data) => setCards(shuffle(data)));
+    let ignore = false;
+    getAllPokemonCards(pokemons).then((data) => {
+      if (!ignore) {
+        const validArray = data.filter((item) => item !== null);
+        setCards(shuffle(validArray));
+      }
+    });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleClick = (id) => {
